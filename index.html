@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Елена Маркова — Персональные консультации по питанию</title>
+  <meta name="description" content="Индивидуальная консультация по питанию от нутрициолога с 8-летним опытом. Составлю план питания под ваши цели, привычки и образ жизни. Без голодовок и жёстких диет.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #1b2e1b;
+      --primary-light: #2a4a2a;
+      --accent: #6b9e3c;
+      --accent-hover: #5a8a30;
+      --accent-light: rgba(107, 158, 60, 0.1);
+      --accent-warm: #e8a849;
+      --text: #2d3228;
+      --text-light: #5f6a58;
+      --text-muted: #8a9482;
+      --bg: #ffffff;
+      --bg-alt: #f5f7f2;
+      --bg-dark: #111f11;
+      --border: #dde3d6;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 12px 48px rgba(0, 0, 0, 0.1);
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ═══════════════ HEADER ═══════════════ */
+
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 20px 0;
+      transition: var(--transition);
+    }
+
+    .header.scrolled {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 14px 0;
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--text-light);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav a:hover {
+      color: var(--primary);
+    }
+
+    .nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: var(--transition);
+    }
+
+    .nav a:hover::after {
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 32px;
+      border-radius: 80px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      font-family: inherit;
+      letter-spacing: -0.01em;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(107, 158, 60, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(107, 158, 60, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-dark {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-dark:hover {
+      background: var(--primary-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-lg {
+      padding: 18px 44px;
+      font-size: 1.05rem;
+    }
+
+    .mobile-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .mobile-toggle span {
+      width: 24px;
+      height: 2px;
+      background: var(--primary);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* ═══════════════ HERO ═══════════════ */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 800px;
+      height: 800px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(107, 158, 60, 0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232, 168, 73, 0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      background: var(--accent-light);
+      border-radius: 80px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-hover);
+      margin-bottom: 28px;
+      border: 1px solid rgba(107, 158, 60, 0.15);
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse-dot 2s infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero h1 {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(2.4rem, 4.8vw, 3.5rem);
+      line-height: 1.15;
+      color: var(--primary);
+      margin-bottom: 24px;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+      position: relative;
+    }
+
+    .hero-text {
+      font-size: 1.15rem;
+      color: var(--text-light);
+      line-height: 1.7;
+      margin-bottom: 40px;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 56px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .hero-stat {
+      text-align: left;
+    }
+
+    .hero-stat-value {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .hero-stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-card {
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(160deg, #eef3e8 0%, #d8e2cc 100%);
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-card-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 40px;
+      background: linear-gradient(0deg, rgba(17, 31, 17, 0.9) 0%, transparent 100%);
+    }
+
+    .hero-card-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      color: #fff;
+      font-weight: 400;
+      margin-bottom: 4px;
+    }
+
+    .hero-card-role {
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .hero-card-pattern {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      opacity: 0.06;
+      background-image:
+        radial-gradient(circle at 25% 25%, var(--accent) 1px, transparent 1px),
+        radial-gradient(circle at 75% 75%, var(--accent) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .hero-card-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -60%);
+      width: 140px;
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-card-icon svg {
+      width: 96px;
+      height: 96px;
+      color: var(--accent);
+      opacity: 0.25;
+    }
+
+    .floating-tag {
+      position: absolute;
+      background: #fff;
+      border-radius: var(--radius-sm);
+      padding: 12px 20px;
+      box-shadow: var(--shadow-lg);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      z-index: 2;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .floating-tag-1 {
+      top: 10%;
+      right: -10%;
+      animation-delay: 0s;
+    }
+
+    .floating-tag-2 {
+      bottom: 20%;
+      left: -10%;
+      animation-delay: -2s;
+    }
+
+    .floating-tag-3 {
+      top: 40%;
+      right: -15%;
+      animation-delay: -4s;
+    }
+
+    .floating-tag svg {
+      width: 18px;
+      height: 18px;
+      margin-right: 8px;
+      vertical-align: middle;
+      color: var(--accent);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    /* ═══════════════ SECTIONS ═══════════════ */
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-alt {
+      background: var(--bg-alt);
+    }
+
+    .section-dark {
+      background: var(--bg-dark);
+      color: #fff;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+
+    .section-tag::before {
+      content: '';
+      width: 32px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.2;
+      color: var(--primary);
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+      font-weight: 400;
+    }
+
+    .section-dark .section-title {
+      color: #fff;
+    }
+
+    .section-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-light);
+      max-width: 600px;
+      line-height: 1.7;
+    }
+
+    .section-dark .section-subtitle {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .section-header {
+      margin-bottom: 64px;
+    }
+
+    .section-header-center {
+      text-align: center;
+    }
+
+    .section-header-center .section-subtitle {
+      margin: 0 auto;
+    }
+
+    /* ═══════════════ FOR WHOM ═══════════════ */
+
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .audience-card {
+      padding: 40px 32px;
+      background: var(--bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .audience-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: var(--transition);
+    }
+
+    .audience-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: transparent;
+    }
+
+    .audience-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .audience-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .audience-icon svg {
+      width: 26px;
+      height: 26px;
+      color: var(--accent);
+    }
+
+    .audience-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--primary);
+    }
+
+    .audience-card p {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      line-height: 1.65;
+    }
+
+    /* ═══════════════ SERVICE ═══════════════ */
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .service-visual {
+      position: relative;
+    }
+
+    .service-card-main {
+      background: var(--primary);
+      border-radius: var(--radius);
+      padding: 48px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card-main::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -30%;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(107, 158, 60, 0.1);
+    }
+
+    .service-card-main h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+      font-weight: 400;
+    }
+
+    .service-card-main p {
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 32px;
+    }
+
+    .service-meta {
+      display: flex;
+      gap: 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .service-meta-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-meta-value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .service-meta-label {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.5);
+      margin-top: 2px;
+    }
+
+    .service-steps {
+      counter-reset: step;
+    }
+
+    .service-step {
+      display: flex;
+      gap: 24px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+      counter-increment: step;
+    }
+
+    .service-step:last-child {
+      border-bottom: none;
+    }
+
+    .service-step-num {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+
+    .service-step-num::before {
+      content: counter(step, decimal-leading-zero);
+    }
+
+    .service-step h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--primary);
+    }
+
+    .service-step p {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* ═══════════════ BENEFITS ═══════════════ */
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .benefit-card {
+      padding: 40px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+      transition: var(--transition);
+    }
+
+    .benefit-card:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(107, 158, 60, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .benefit-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3rem;
+      font-weight: 400;
+      color: var(--accent);
+      opacity: 0.3;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .benefit-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .benefit-card p {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.55);
+      line-height: 1.65;
+    }
+
+    /* ═══════════════ TESTIMONIALS ═══════════════ */
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      padding: 36px;
+      background: var(--bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: transparent;
+    }
+
+    .testimonial-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 20px;
+    }
+
+    .testimonial-stars svg {
+      width: 18px;
+      height: 18px;
+      color: var(--accent-warm);
+      fill: var(--accent-warm);
+    }
+
+    .testimonial-text {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.7;
+      margin-bottom: 28px;
+      flex-grow: 1;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .testimonial-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .testimonial-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--primary);
+    }
+
+    .testimonial-role {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ═══════════════ PRICE ═══════════════ */
+
+    .price-section {
+      padding: 100px 0;
+      background: var(--bg);
+    }
+
+    .price-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .price-card {
+      padding: 44px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .price-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .price-card.featured {
+      border-color: var(--accent);
+      box-shadow: 0 8px 32px rgba(107, 158, 60, 0.12);
+    }
+
+    .price-card.featured::before {
+      content: 'Популярный выбор';
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 18px;
+      border-radius: 80px;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .price-card-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
+    .price-card-value {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.8rem;
+      color: var(--primary);
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .price-card-value small {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .price-card-desc {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .price-features {
+      list-style: none;
+      margin-bottom: 32px;
+    }
+
+    .price-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--text);
+      padding: 8px 0;
+    }
+
+    .price-features li svg {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .price-card .btn {
+      width: 100%;
+    }
+
+    /* ═══════════════ FAQ ═══════════════ */
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .faq-item[open] {
+      border-color: var(--accent);
+      box-shadow: 0 4px 20px rgba(107, 158, 60, 0.08);
+    }
+
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 28px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--primary);
+      list-style: none;
+      gap: 16px;
+      transition: var(--transition);
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .faq-question::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-question::marker {
+      display: none;
+      content: '';
+    }
+
+    .faq-question:hover {
+      color: var(--accent);
+    }
+
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .faq-item[open] .faq-icon {
+      background: var(--accent);
+      transform: rotate(45deg);
+    }
+
+    .faq-icon svg {
+      width: 14px;
+      height: 14px;
+      color: var(--text-light);
+      transition: var(--transition);
+    }
+
+    .faq-item[open] .faq-icon svg {
+      color: #fff;
+    }
+
+    .faq-answer {
+      padding: 0 28px 24px;
+      font-size: 0.95rem;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+
+    /* ═══════════════ CTA / FORM ═══════════════ */
+
+    .cta-section {
+      padding: 120px 0;
+      background: linear-gradient(160deg, var(--bg-dark) 0%, #1a2e1a 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      right: -200px;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(107, 158, 60, 0.1) 0%, transparent 70%);
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-content .section-title {
+      color: #fff;
+    }
+
+    .cta-content .section-subtitle {
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 40px;
+    }
+
+    .cta-features {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cta-feature {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.95rem;
+    }
+
+    .cta-feature svg {
+      width: 20px;
+      height: 20px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .form-card {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      padding: 44px;
+    }
+
+    .form-card h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      color: #fff;
+      margin-bottom: 8px;
+      font-weight: 400;
+    }
+
+    .form-card > p {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.9rem;
+      margin-bottom: 32px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 8px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: var(--transition);
+      outline: none;
+    }
+
+    .form-input::placeholder {
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .form-input:focus {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 0 3px rgba(107, 158, 60, 0.15);
+    }
+
+    textarea.form-input {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .form-submit {
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .form-note {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .form-success.visible {
+      display: block;
+    }
+
+    .form-success-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(107, 158, 60, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .form-success-icon svg {
+      width: 32px;
+      height: 32px;
+      color: var(--accent);
+    }
+
+    .form-success h4 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      color: #fff;
+      margin-bottom: 8px;
+      font-weight: 400;
+    }
+
+    .form-success p {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.95rem;
+    }
+
+    /* ═══════════════ FOOTER ═══════════════ */
+
+    .footer {
+      background: var(--bg-dark);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 48px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: #fff;
+    }
+
+    .footer-logo span {
+      color: var(--accent);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.4);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .footer-copy {
+      color: rgba(255, 255, 255, 0.25);
+      font-size: 0.85rem;
+    }
+
+    /* ═══════════════ ANIMATIONS ═══════════════ */
+
+    @keyframes revealUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      animation: revealUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+    }
+
+    .reveal-delay-1 { animation-delay: 0.1s; }
+    .reveal-delay-2 { animation-delay: 0.2s; }
+    .reveal-delay-3 { animation-delay: 0.3s; }
+    .reveal-delay-4 { animation-delay: 0.4s; }
+
+    /* ═══════════════ MOBILE NAV ═══════════════ */
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(20px);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .mobile-menu.active {
+      display: flex;
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .mobile-menu a {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .mobile-menu-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .mobile-menu-close svg {
+      width: 28px;
+      height: 28px;
+      color: var(--primary);
+    }
+
+    /* ═══════════════ RESPONSIVE ═══════════════ */
+
+    @media (max-width: 1024px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .hero-visual {
+        order: -1;
+      }
+
+      .hero-card {
+        max-width: 360px;
+        margin: 0 auto;
+      }
+
+      .floating-tag {
+        display: none;
+      }
+
+      .audience-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .faq-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .cta-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .price-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: flex;
+      }
+
+      .section {
+        padding: 72px 0;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 100px 0 60px;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-stats {
+        gap: 20px;
+      }
+
+      .hero-stat-value {
+        font-size: 1.6rem;
+      }
+
+      .audience-grid,
+      .benefits-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card-main {
+        padding: 32px;
+      }
+
+      .form-card {
+        padding: 28px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+      }
+
+      .cta-section {
+        padding: 80px 0;
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .hero-card {
+        max-width: 280px;
+      }
+
+      .hero-stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════ HEADER ════════════ -->
+  <header class="header" id="header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="#" class="logo">nutri<span>.</span></a>
+        <nav class="nav">
+          <a href="#audience">Для кого</a>
+          <a href="#service">Услуга</a>
+          <a href="#benefits">Преимущества</a>
+          <a href="#reviews">Отзывы</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact" class="btn btn-primary" style="padding: 10px 24px; font-size: 0.85rem; color: #ffffff;">Записаться</a>
+        </nav>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Меню">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu-close" id="mobileClose" aria-label="Закрыть">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <a href="#audience" onclick="closeMobileMenu()">Для кого</a>
+    <a href="#service" onclick="closeMobileMenu()">Услуга</a>
+    <a href="#benefits" onclick="closeMobileMenu()">Преимущества</a>
+    <a href="#reviews" onclick="closeMobileMenu()">Отзывы</a>
+    <a href="#faq" onclick="closeMobileMenu()">FAQ</a>
+    <a href="#contact" class="btn btn-primary" onclick="closeMobileMenu()">Записаться</a>
+  </div>
+
+  <!-- ════════════ HERO ════════════ -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-badge">Запись на июнь — осталось 4 места</div>
+          <h1>Наладьте питание и&nbsp;почувствуйте <em>разницу</em> за&nbsp;2&nbsp;недели</h1>
+          <p class="hero-text">
+            Персональная консультация с&nbsp;нутрициологом, которая занимает 60 минут
+            и&nbsp;даёт вам готовый план питания на&nbsp;руки. Разберём ваш рацион, найдём,
+            что мешает чувствовать себя хорошо, и&nbsp;составим меню, которое впишется
+            в&nbsp;ваш ритм жизни. Без голодовок, без подсчёта каждой калории,
+            без сложных рецептов на 2 часа.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary btn-lg">Записаться на консультацию</a>
+            <a href="#service" class="btn btn-outline btn-lg">Как это работает</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="hero-stat-value">500+</div>
+              <div class="hero-stat-label">Клиентов</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-value">8 лет</div>
+              <div class="hero-stat-label">Практики</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-value">97%</div>
+              <div class="hero-stat-label">Довольны результатом</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="hero-card-pattern"></div>
+            <div class="hero-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+                <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                <path d="M15 9h.01M9 9h.01"/>
+                <path d="M7 3.34V5a3 3 0 003 3h4a3 3 0 003-3V3.34"/>
+                <path d="M12 12v4"/>
+                <path d="M9 18c0 0 1.5 2 3 2s3-2 3-2"/>
+              </svg>
+            </div>
+            <div class="hero-card-content">
+              <div class="hero-card-name">Елена Маркова</div>
+              <div class="hero-card-role">Нутрициолог, диетолог</div>
+            </div>
+          </div>
+          <div class="floating-tag floating-tag-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+            −8 кг за 2 мес
+          </div>
+          <div class="floating-tag floating-tag-2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+            Без диет
+          </div>
+          <div class="floating-tag floating-tag-3">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            Больше энергии
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ FOR WHOM ════════════ -->
+  <section class="section section-alt" id="audience">
+    <div class="container">
+      <div class="section-header section-header-center reveal">
+        <div class="section-tag">Для кого</div>
+        <h2 class="section-title">Консультация подходит вам, если</h2>
+        <p class="section-subtitle">
+          Не важно, хотите вы похудеть, набрать вес или просто чувствовать себя лучше.
+          Мы найдём подход, который будет работать именно для вас
+        </p>
+      </div>
+      <div class="audience-grid">
+        <div class="audience-card reveal reveal-delay-1">
+          <div class="audience-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          </div>
+          <h3>Хотите снизить вес</h3>
+          <p>Перепробовали диеты, но вес возвращается. Хотите похудеть без голодовок и жёстких ограничений, при этом сохранить результат на годы, а не на пару месяцев.</p>
+        </div>
+        <div class="audience-card reveal reveal-delay-2">
+          <div class="audience-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <h3>Нет сил и энергии</h3>
+          <p>Постоянная усталость, сонливость после обеда, нет сил на спорт и вечерние дела. Хотите есть так, чтобы энергии хватало с утра и до вечера.</p>
+        </div>
+        <div class="audience-card reveal reveal-delay-3">
+          <div class="audience-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Проблемы с ЖКТ</h3>
+          <p>Вздутие, тяжесть после еды, нерегулярный стул. Хотите наконец разобраться, какие продукты вам подходят, а от каких стоит отказаться.</p>
+        </div>
+        <div class="audience-card reveal reveal-delay-1">
+          <div class="audience-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          </div>
+          <h3>Хотите улучшить кожу</h3>
+          <p>Высыпания, тусклая кожа, акне. Питание напрямую влияет на состояние кожи. Поможем убрать из рациона то, что провоцирует воспаления, и добавить то, что нужно для восстановления.</p>
+        </div>
+        <div class="audience-card reveal reveal-delay-2">
+          <div class="audience-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+          </div>
+          <h3>Не знаете, как питаться правильно</h3>
+          <p>Слишком много противоречивой информации: одни говорят убрать углеводы, другие — жиры. Хотите получить понятный план от специалиста, а не собирать советы из интернета.</p>
+        </div>
+        <div class="audience-card reveal reveal-delay-3">
+          <div class="audience-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <h3>Готовитесь к важному событию</h3>
+          <p>Свадьба, отпуск, фотосессия или спортивные соревнования. Нужно привести себя в форму к конкретной дате без вреда для здоровья.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ SERVICE ════════════ -->
+  <section class="section" id="service">
+    <div class="container">
+      <div class="service-grid">
+        <div class="service-visual reveal">
+          <div class="service-card-main">
+            <h3>Персональная консультация по питанию</h3>
+            <p>
+              60 минут глубокого разбора вашего рациона, привычек, образа жизни и целей.
+              Вы получите не общие рекомендации из интернета,
+              а конкретный план питания, составленный под ваш график, бюджет,
+              вкусовые предпочтения и состояние здоровья.
+            </p>
+            <div class="service-meta">
+              <div class="service-meta-item">
+                <span class="service-meta-value">60 мин</span>
+                <span class="service-meta-label">Длительность</span>
+              </div>
+              <div class="service-meta-item">
+                <span class="service-meta-value">Online</span>
+                <span class="service-meta-label">Zoom / Telegram</span>
+              </div>
+              <div class="service-meta-item">
+                <span class="service-meta-value">3 500 ₽</span>
+                <span class="service-meta-label">Стоимость</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="section-tag">Как это работает</div>
+          <h2 class="section-title">От заявки до результата за&nbsp;4&nbsp;шага</h2>
+          <div class="service-steps">
+            <div class="service-step">
+              <div class="service-step-num"></div>
+              <div>
+                <h4>Оставляете заявку и заполняете анкету</h4>
+                <p>После записи вы получите короткую анкету: пищевые привычки, аллергии и непереносимости, режим дня, цели, текущий рацион. Анкета занимает 5–7 минут и позволяет мне подготовиться к встрече, чтобы не тратить время на базовые вопросы.</p>
+              </div>
+            </div>
+            <div class="service-step">
+              <div class="service-step-num"></div>
+              <div>
+                <h4>Проходите консультацию 1-на-1</h4>
+                <p>Созваниваемся в Zoom или Telegram на 60 минут. Разбираем ваш рацион, находим, что мешает достигать целей, обсуждаем привычки и формируем стратегию питания. Вы задаёте любые вопросы — от «что есть перед тренировкой» до «как перестать переедать вечером».</p>
+              </div>
+            </div>
+            <div class="service-step">
+              <div class="service-step-num"></div>
+              <div>
+                <h4>Получаете персональный план питания</h4>
+                <p>В течение 48 часов после консультации я отправлю вам PDF-документ: меню на неделю с рецептами, список продуктов для закупки, рекомендации по размерам порций, варианты замен и перекусов.</p>
+              </div>
+            </div>
+            <div class="service-step">
+              <div class="service-step-num"></div>
+              <div>
+                <h4>Получаете поддержку 7 дней</h4>
+                <p>Первая неделя — самая важная. Вы можете писать мне в Telegram в любое время: уточнить замену продукта, спросить про размер порции, прислать фото блюда. Я отвечу в течение нескольких часов.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ BENEFITS ════════════ -->
+  <section class="section section-dark" id="benefits">
+    <div class="container">
+      <div class="section-header section-header-center reveal">
+        <div class="section-tag">Преимущества</div>
+        <h2 class="section-title">Почему клиенты выбирают работу со мной</h2>
+        <p class="section-subtitle">
+          Подход, который учитывает ваш образ жизни, вкусовые предпочтения и реальные возможности
+        </p>
+      </div>
+      <div class="benefits-grid">
+        <div class="benefit-card reveal reveal-delay-1">
+          <div class="benefit-num">01</div>
+          <h3>Без жёстких диет и запретов</h3>
+          <p>Я не убираю из рациона то, что вы любите. Шоколад, паста, хлеб — всё остаётся. Мы выстроим баланс, при котором вы достигаете целей без ощущения, что себя в чём-то ограничиваете.</p>
+        </div>
+        <div class="benefit-card reveal reveal-delay-2">
+          <div class="benefit-num">02</div>
+          <h3>Доказательная нутрициология</h3>
+          <p>Рекомендации основаны на научных данных и клинических рекомендациях, а не на трендах из соцсетей. Никаких суперфудов, детоксов и волшебных добавок за 5000 рублей.</p>
+        </div>
+        <div class="benefit-card reveal reveal-delay-3">
+          <div class="benefit-num">03</div>
+          <h3>План под ваш ритм жизни</h3>
+          <p>Работаете допоздна, не любите готовить, часто едите вне дома — это нормально. План питания будет адаптирован под вашу реальную жизнь, а не под идеальную картинку из блога.</p>
+        </div>
+        <div class="benefit-card reveal reveal-delay-4">
+          <div class="benefit-num">04</div>
+          <h3>Поддержка после консультации</h3>
+          <p>7 дней вы можете писать мне в Telegram с любыми вопросами. Не знаете, чем заменить продукт? Не уверены в размере порции? Напишите — отвечу в течение нескольких часов.</p>
+        </div>
+        <div class="benefit-card reveal reveal-delay-1">
+          <div class="benefit-num">05</div>
+          <h3>Простые и понятные рецепты</h3>
+          <p>Никаких блюд из 15 ингредиентов, которые нужно готовить 2 часа. В вашем плане будут рецепты, которые занимают 10–20 минут, и варианты из обычного магазина у дома.</p>
+        </div>
+        <div class="benefit-card reveal reveal-delay-2">
+          <div class="benefit-num">06</div>
+          <h3>Конфиденциальность</h3>
+          <p>Всё, что вы расскажете на консультации, останется между нами. Я не публикую данные клиентов, не использую ваши фото и не прошу записывать видеоотзывы.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ TESTIMONIALS ════════════ -->
+  <section class="section section-alt" id="reviews">
+    <div class="container">
+      <div class="section-header section-header-center reveal">
+        <div class="section-tag">Отзывы</div>
+        <h2 class="section-title">Что говорят клиенты</h2>
+        <p class="section-subtitle">Реальные результаты людей, которые изменили питание и почувствовали разницу</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="testimonial-stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="testimonial-text">«Похудела на 6 кг за полтора месяца. В плане был и шоколад, и паста — я не верила, что так можно. Впервые за три года не сорвалась с рациона. Теперь ем спокойно и не считаю каждую калорию.»</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">ОК</div>
+            <div>
+              <div class="testimonial-name">Ольга Красникова</div>
+              <div class="testimonial-role">Маркетолог, 34 года</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="testimonial-stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="testimonial-text">«После обеда я стабильно вырубался на 2 часа — думал, это нормально. Елена поменяла пару вещей в обеде, и через неделю я перестал засыпать за рабочим столом. Оказалось, дело было в комбинации продуктов.»</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">АР</div>
+            <div>
+              <div class="testimonial-name">Артём Рябов</div>
+              <div class="testimonial-role">Разработчик, 29 лет</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-3">
+          <div class="testimonial-stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="testimonial-text">«Три года мучилась с вздутием — врачи говорили "всё в норме". Елена предложила попробовать исключить пару продуктов, и через три недели живот стал плоский. Оказалось, проблема была в обычном молоке.»</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">ИМ</div>
+            <div>
+              <div class="testimonial-name">Ирина Мельникова</div>
+              <div class="testimonial-role">Предприниматель, 41 год</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="testimonial-stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="testimonial-text">«Обратился перед соревнованиями — нужно было сбросить 4 кг за месяц без потери мышечной массы. Елена расписала рацион с точностью до грамма. Вес ушёл, сила осталась. Тренер был в шоке.»</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">ДС</div>
+            <div>
+              <div class="testimonial-name">Денис Савельев</div>
+              <div class="testimonial-role">Тренер по кроссфиту, 32 года</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="testimonial-stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="testimonial-text">«Я кормящая мама — боялась, что ребёнку станет хуже, если я начну менять питание. Елена всё учла: и лактацию, и мою нехватку времени. Получила меню из блюд, которые готовятся за 15 минут. Через месяц минус 4 кг.»</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">НВ</div>
+            <div>
+              <div class="testimonial-name">Наталья Волкова</div>
+              <div class="testimonial-role">В декрете, 28 лет</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-3">
+          <div class="testimonial-stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="testimonial-text">«Кожа была в ужасном состоянии: акне, воспаления. Дерматолог отправил к нутрициологу. Елена нашла, что проблема в молочке и сахаре. Убрали — за месяц кожа стала заметно чище. Не ожидала такого эффекта.»</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">ЕЛ</div>
+            <div>
+              <div class="testimonial-name">Екатерина Лебедева</div>
+              <div class="testimonial-role">Дизайнер, 26 лет</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ PRICING ════════════ -->
+  <section class="price-section section" id="pricing">
+    <div class="container">
+      <div class="section-header section-header-center reveal">
+        <div class="section-tag">Стоимость</div>
+        <h2 class="section-title">Выберите подходящий формат</h2>
+        <p class="section-subtitle">
+          Оба варианта включают персональный план питания и поддержку после консультации
+        </p>
+      </div>
+      <div class="price-grid">
+        <div class="price-card reveal reveal-delay-1">
+          <div class="price-card-name">Консультация</div>
+          <div class="price-card-value">3 500 ₽</div>
+          <p class="price-card-desc">Разовая консультация с разбором рациона и планом питания</p>
+          <ul class="price-features">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+              60 минут в Zoom
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+              Разбор текущего рациона
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+              PDF-план на неделю
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+              7 дней поддержки
+            </li>
+          </ul>
+          <a href="#contact" class="btn btn-outline">Записаться</a>
+        </div>
+        <div class="price-card featured reveal reveal-delay-2">
+          <div class="price-card-name">Сопровождение</div>
+          <div class="price-card-value">9 900 ₽ <small>/ мес</small></div>
+          <p class="price-card-desc">Месяц работы с полным контролем питания и корректировками</p>
+          <ul class="price-features">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+              2 консультации по 60 минут
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+              Меню на 4 недели с заменами
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+              Ежедневная связь в Telegram
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+              Корректировка рациона по ходу
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+              Список покупок на каждую неделю
+            </li>
+          </ul>
+          <a href="#contact" class="btn btn-primary">Записаться</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ FAQ ════════════ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="faq-grid">
+        <div class="reveal">
+          <div class="section-tag">FAQ</div>
+          <h2 class="section-title">Ответы на частые вопросы</h2>
+          <p class="section-subtitle">Если не нашли ответ — напишите в Telegram, и я отвечу в течение нескольких часов.</p>
+        </div>
+        <div class="faq-list reveal">
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              Нужно ли сдавать анализы перед консультацией?
+              <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              Не обязательно. Но если у вас есть свежие результаты (общий анализ крови, биохимия, гормоны щитовидной железы, витамин D, ферритин), возьмите их с собой — это поможет дать более точные рекомендации. Если анализов нет, мы будем работать с тем, что есть, и при необходимости я подскажу, что стоит сдать.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">
+              Я не люблю готовить. Мне подойдёт консультация?
+              <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              Да. Я составлю рацион с учётом ваших возможностей: простые блюда на 10–15 минут, варианты из магазинной готовой еды, подборки для заказа в кафе и через доставку. Около 40% моих клиентов почти не готовят — и это нормально. План питания должен вписываться в вашу жизнь, а не наоборот.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">
+              Будут ли строгие запреты на продукты?
+              <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              Нет. Я не делю еду на «хорошую» и «плохую». Мой подход — баланс. Если вы любите шоколад, мы найдём, как вписать его в рацион. Если пиццу по пятницам — тоже. Запреты создают стресс и ведут к срывам. Мы выстроим систему, в которой вы двигаетесь к цели без ощущения лишений.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">
+              Подходит ли консультация при заболеваниях ЖКТ?
+              <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              Да, я работаю с клиентами с гастритом, СРК, рефлюксом, пищевыми непереносимостями. Но я не заменяю врача и не ставлю диагнозы. Если у вас есть заключение от гастроэнтеролога — берите с собой, мы будем строить рацион с учётом диагноза. Если нет — помогу понять, нужна ли дополнительная диагностика.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">
+              Как быстро я увижу результат?
+              <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              Зависит от цели. Улучшение самочувствия (энергия, сон, пищеварение) заметно через 5–7 дней. Изменения в весе — через 2–3 недели при соблюдении рекомендаций. Здоровое снижение веса — это 0,5–1 кг в неделю. Быстрее — не значит лучше, потому что потерянные за неделю 5 кг вернутся с запасом.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">
+              Сколько стоит консультация и что входит в цену?
+              <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              Разовая консультация — 3 500 ₽. В эту сумму входит: 60 минут работы один на один, анализ текущего рациона, персональный план питания на неделю в PDF, список продуктов для закупки и 7 дней поддержки в Telegram. Месячное сопровождение — 9 900 ₽ (2 консультации, меню на 4 недели, ежедневная связь).
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">
+              Можно ли перенести или отменить запись?
+              <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              Да. Предупредите хотя бы за 24 часа — перенесём на удобную дату без доплат. Если предупредить менее чем за 24 часа, консультация считается состоявшейся. Это правило позволяет уважать время обеих сторон.
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ CTA + FORM ════════════ -->
+  <section class="cta-section" id="contact">
+    <div class="container">
+      <div class="cta-grid">
+        <div class="cta-content reveal">
+          <div class="section-tag">Записаться на консультацию</div>
+          <h2 class="section-title">Первый шаг к нормальному питанию — это одно сообщение</h2>
+          <p class="section-subtitle">
+            Оставьте заявку — я свяжусь с вами в Telegram или по телефону в течение дня.
+            Мы обсудим вашу ситуацию, и если я смогу помочь — подберём удобное время для консультации.
+            Если нет — честно об этом скажу.
+          </p>
+          <div class="cta-features">
+            <div class="cta-feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+              Отвечу в течение дня
+            </div>
+            <div class="cta-feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+              Без навязывания дорогих пакетов
+            </div>
+            <div class="cta-feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+              7 дней поддержки после консультации
+            </div>
+            <div class="cta-feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+              Персональное меню и план питания в PDF
+            </div>
+            <div class="cta-feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+              Список продуктов для закупки
+            </div>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-2">
+          <div class="form-card">
+            <form id="contactForm">
+              <h3>Оставить заявку</h3>
+              <p>Заполните форму — это займёт 30 секунд. Я свяжусь с вами в течение дня.</p>
+              <div class="form-group">
+                <label class="form-label" for="name">Ваше имя</label>
+                <input class="form-input" type="text" id="name" name="name" placeholder="Как к вам обращаться?" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="phone">Телефон или Telegram</label>
+                <input class="form-input" type="text" id="phone" name="phone" placeholder="+7 (___) ___-__-__ или @username" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="goal">Что хотите решить?</label>
+                <textarea class="form-input" id="goal" name="goal" placeholder="Например: хочу снизить вес на 5 кг, наладить пищеварение, избавиться от усталости после еды, подготовиться к отпуску..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg form-submit">Записаться на консультацию</button>
+              <div class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</div>
+            </form>
+            <div class="form-success" id="formSuccess">
+              <div class="form-success-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+              </div>
+              <h4>Заявка отправлена!</h4>
+              <p>Я свяжусь с вами в течение дня</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ FOOTER ════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">nutri<span>.</span></div>
+        <div class="footer-links">
+          <a href="#audience">Для кого</a>
+          <a href="#service">Услуга</a>
+          <a href="#benefits">Преимущества</a>
+          <a href="#contact">Контакты</a>
+        </div>
+        <div class="footer-copy">&copy; 2026 Елена Маркова</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var header = document.getElementById('header');
+      var mobileToggle = document.getElementById('mobileToggle');
+      var mobileMenu = document.getElementById('mobileMenu');
+      var mobileClose = document.getElementById('mobileClose');
+
+      window.addEventListener('scroll', function () {
+        header.classList.toggle('scrolled', window.scrollY > 40);
+      });
+
+      mobileToggle.addEventListener('click', function () {
+        mobileMenu.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+
+      mobileClose.addEventListener('click', closeMobileMenu);
+
+      window.closeMobileMenu = function () {
+        mobileMenu.classList.remove('active');
+        document.body.style.overflow = '';
+      };
+
+      var form = document.getElementById('contactForm');
+      var success = document.getElementById('formSuccess');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        var btn = form.querySelector('button[type="submit"]');
+        btn.textContent = 'Отправляем...';
+        btn.disabled = true;
+
+        setTimeout(function () {
+          form.style.display = 'none';
+          success.classList.add('visible');
+        }, 1200);
+      });
+
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            e.preventDefault();
+            var offset = header.offsetHeight + 20;
+            var top = target.getBoundingClientRect().top + window.scrollY - offset;
+            window.scrollTo({ top: top, behavior: 'smooth' });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
